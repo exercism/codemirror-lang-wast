@@ -1,16 +1,34 @@
 <!-- NOTE: README.md is generated from src/README.md -->
 
-This is Exercism's fork of [@codemirror/lang-wast](https://code.haverbeke.berlin/codemirror/lang-wast). It is published as `@exercism/codemirror-lang-wast`, and our changes live on the `exercism` branch. The fork adds completion for keywords, instructions, types, snippets and the `$` names declared in the file. Its grammar marks declared names as `Definition` nodes and called functions as `Callee` nodes, so completion can find them.
+# @codemirror/lang-wast [![NPM version](https://img.shields.io/npm/v/@codemirror/lang-wast.svg)](https://www.npmjs.org/package/@codemirror/lang-wast)
 
-To use it, install it from npm:
+## Exercism's fork
+
+This is Exercism's fork of [@codemirror/lang-wast](https://code.haverbeke.berlin/codemirror/lang-wast).
+Exercism uses it in the WebAssembly editor on [exercism.org](https://exercism.org).
+It is published on npm as `@exercism/codemirror-lang-wast`.
+Our changes are on the `exercism` branch, and the `main` branch follows upstream.
+Below this section, the README is upstream's.
+
+The fork adds completion for keywords, instructions, types, snippets and the `$` names declared in the file.
+Its grammar marks declared names as `Definition` nodes and called functions as `Callee` nodes, so completion can find them.
+
+### Install
 
 ```
 npm install @exercism/codemirror-lang-wast
 ```
 
+### Building and testing
+
 To build and test it from a checkout, run `npm install` (which also builds the package), then `npm test`.
 
-# @codemirror/lang-wast [![NPM version](https://img.shields.io/npm/v/@codemirror/lang-wast.svg)](https://www.npmjs.org/package/@codemirror/lang-wast)
+### Contributing
+
+Contributions to this fork follow the Exercism [Code of Conduct](https://exercism.org/docs/using/legal/code-of-conduct).
+Please read about how to [contribute to Exercism](https://exercism.org/docs/building).
+
+---
 
 [ [**WEBSITE**](https://codemirror.net/) | [**ISSUES**](https://code.haverbeke.berlin/codemirror/dev/issues) | [**FORUM**](https://discuss.codemirror.net/c/next/) | [**CHANGELOG**](https://code.haverbeke.berlin/codemirror/lang-wast/src/branch/main/CHANGELOG.md) ]
 
