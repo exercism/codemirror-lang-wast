@@ -1,3 +1,10 @@
+## 1.0.0
+
+This is Exercism's first release of the package, published as
+`@exercism/codemirror-lang-wast`. It adds completion of keywords, instructions,
+types, snippets and the `$` names declared in the file, and marks declared names
+and called functions in the grammar.
+
 ## 6.0.2 (2023-12-28)
 
 ### Bug fixes
