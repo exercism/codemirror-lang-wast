@@ -2,7 +2,13 @@
 
 This is Exercism's fork of [@codemirror/lang-wast](https://code.haverbeke.berlin/codemirror/lang-wast). It is published as `@exercism/codemirror-lang-wast`, and our changes live on the `exercism` branch. The fork adds completion for keywords, instructions, types, snippets and the `$` names declared in the file. Its grammar marks declared names as `Definition` nodes and called functions as `Callee` nodes, so completion can find them.
 
-Run `npm run prepare` to build the package and `npm test` to run the tests.
+To use it, install it from npm:
+
+```
+npm install @exercism/codemirror-lang-wast
+```
+
+To build and test it from a checkout, run `npm install` and then `npm test`. The install builds the package.
 
 # @codemirror/lang-wast [![NPM version](https://img.shields.io/npm/v/@codemirror/lang-wast.svg)](https://www.npmjs.org/package/@codemirror/lang-wast)
 

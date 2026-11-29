@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-wast",
-  "version": "6.0.2",
+  "version": "1.0.0",
   "description": "WebAssembly Text Format support for the CodeMirror code editor",
   "scripts": {
     "test": "cm-runtests",
@@ -42,5 +42,18 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/exercism/lang-wast.git"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "homepage": "https://github.com/exercism/lang-wast#readme",
+  "bugs": {
+    "url": "https://github.com/exercism/lang-wast/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
