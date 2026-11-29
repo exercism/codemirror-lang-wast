@@ -1,6 +1,8 @@
-**This repository has moved to https://code.haverbeke.berlin/codemirror/lang-wast**
-
 <!-- NOTE: README.md is generated from src/README.md -->
+
+This is Exercism's fork of [@codemirror/lang-wast](https://code.haverbeke.berlin/codemirror/lang-wast). It is published as `@exercism/codemirror-lang-wast`, and our changes live on the `exercism` branch. The fork adds completion for keywords, instructions, types, snippets and the `$` names declared in the file. Its grammar marks declared names as `Definition` nodes and called functions as `Callee` nodes, so completion can find them.
+
+Run `npm run prepare` to build the package and `npm test` to run the tests.
 
 # @codemirror/lang-wast [![NPM version](https://img.shields.io/npm/v/@codemirror/lang-wast.svg)](https://www.npmjs.org/package/@codemirror/lang-wast)
 
@@ -25,7 +27,7 @@ to communication around the project.
 
 ```javascript
 import {EditorView, basicSetup} from "codemirror"
-import {wast} from "@codemirror/lang-wast"
+import {wast} from "@exercism/codemirror-lang-wast"
 
 const view = new EditorView({
   parent: document.body,

@@ -1,20 +1,50 @@
 @skip { whitespace | LineComment | BlockComment }
 
-@top Module { expression* }
+@precedence { name }
+
+@top Module { item* }
+
+item { expression | declaration | call }
 
 expression[@isGroup=Expression] {
-  App { "(" expression* ")" } |
-  Identifier |
+  App { "(" item* ")" | "(" exportKeyword exportItem* ")" } |
+  Identifier { identifier } |
   Type |
   Keyword |
   Number |
   String
 }
 
+// A name right after one of these keywords declares that name, as in
+// `(func $add ...)`, `(param $x i32)` or `(loop $next ...)`.
+declaration { declKeyword (!name Definition { identifier })? }
+
+declKeyword[@name=Keyword] {
+  @specialize<Keyword,
+    "func" | "param" | "local" | "global" | "memory" | "table" | "type" |
+    "data" | "elem" | "tag" | "block" | "loop" | "if"
+  >
+}
+
+call { callKeyword (!name Callee { identifier })? }
+
+callKeyword[@name=Keyword] {
+  @specialize<Keyword, "call" | "return_call" | "ref.func">
+}
+
+// Inside `(export "f" (func $f))`, `$f` refers to an existing function.
+exportKeyword[@name=Keyword] { @specialize<Keyword, "export"> }
+
+exportItem {
+  exportApp | declKeyword | call | Identifier { identifier } | Type | Keyword | Number | String
+}
+
+exportApp[@name=App] { "(" exportItem* ")" }
+
 Type {
   @specialize<Keyword,
     "anyref" | "dataref" | "eqref" | "externref" | "i31ref" | "funcref" |
-    "i8" | "i16" | "i32" | "i64" | "f32" | "f64"
+    "i8" | "i16" | "i32" | "i64" | "f32" | "f64" | "v128"
   >
 }
 
@@ -23,7 +53,7 @@ Type {
 
   Keyword { $[a-z] idChar* }
 
-  Identifier { "$" idChar+ }
+  identifier { "$" idChar+ }
 
   digit { $[0-9] }
   digits { digit ("_"? digit)* }

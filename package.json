@@ -1,5 +1,5 @@
 {
-  "name": "@codemirror/lang-wast",
+  "name": "@exercism/codemirror-lang-wast",
   "version": "6.0.2",
   "description": "WebAssembly Text Format support for the CodeMirror code editor",
   "scripts": {
@@ -27,16 +27,20 @@
   "sideEffects": false,
   "license": "MIT",
   "dependencies": {
+    "@codemirror/autocomplete": "^6.0.0",
     "@lezer/highlight": "^1.0.0",
     "@codemirror/language": "^6.0.0",
     "@lezer/common": "^1.2.0",
-    "@lezer/lr": "^1.0.0"
+    "@lezer/lr": "^1.0.0",
+    "@codemirror/state": "^6.0.0"
   },
   "devDependencies": {
-    "@codemirror/buildhelper": "^1.0.0"
+    "@codemirror/buildhelper": "^1.0.0",
+    "@lezer/generator": "^1.0.0",
+    "ist": "^1.1.7"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://code.haverbeke.berlin/codemirror/lang-wast.git"
+    "url": "git+https://github.com/exercism/lang-wast.git"
   }
 }

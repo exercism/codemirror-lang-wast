@@ -1,0 +1,102 @@
+# Module with an exported function
+
+(module
+  (func (export "add") (param $a i32) (param $b i32) (result i32)
+    (i32.add (local.get $a) (local.get $b))))
+
+==>
+
+Module(App("(",Keyword,
+  App("(",Keyword,
+    App("(",Keyword,String,")"),
+    App("(",Keyword,Definition,Type,")"),
+    App("(",Keyword,Definition,Type,")"),
+    App("(",Keyword,Type,")"),
+    App("(",Keyword,
+      App("(",Keyword,Identifier,")"),
+      App("(",Keyword,Identifier,")"),")"),")"),")"))
+
+# Named function and call
+
+(func $square (param $n i32) (result i32)
+  local.get $n
+  local.get $n
+  i32.mul)
+(func $main (call $square (i32.const 3)))
+
+==>
+
+Module(
+  App("(",Keyword,Definition,
+    App("(",Keyword,Definition,Type,")"),
+    App("(",Keyword,Type,")"),
+    Keyword,Identifier,Keyword,Identifier,Keyword,")"),
+  App("(",Keyword,Definition,
+    App("(",Keyword,Callee,App("(",Keyword,Number,")"),")"),")"))
+
+# Globals, locals and memory
+
+(memory (export "mem") 1)
+(global $count (mut i32) (i32.const 0))
+(func (local $i i32) (local i32 i64)
+  global.get $count
+  local.set $i)
+
+==>
+
+Module(
+  App("(",Keyword,App("(",Keyword,String,")"),Number,")"),
+  App("(",Keyword,Definition,App("(",Keyword,Type,")"),App("(",Keyword,Number,")"),")"),
+  App("(",Keyword,
+    App("(",Keyword,Definition,Type,")"),
+    App("(",Keyword,Type,Type,")"),
+    Keyword,Identifier,Keyword,Identifier,")"))
+
+# Folded and flat labels
+
+(func
+  (block $done
+    (loop $next
+      (br_if $done (i32.eqz (local.get 0)))
+      (br $next)))
+  loop $again
+    br $again
+  end)
+
+==>
+
+Module(App("(",Keyword,
+  App("(",Keyword,Definition,
+    App("(",Keyword,Definition,
+      App("(",Keyword,Identifier,App("(",Keyword,App("(",Keyword,Number,")"),")"),")"),
+      App("(",Keyword,Identifier,")"),")"),")"),
+  Keyword,Definition,Keyword,Identifier,Keyword,")"))
+
+# Export of a declared function
+
+(export "f" (func $f))
+
+==>
+
+Module(App("(",Keyword,String,App("(",Keyword,Identifier,")"),")"))
+
+# Import
+
+(import "console" "log" (func $log (param i32)))
+
+==>
+
+Module(App("(",Keyword,String,String,App("(",Keyword,Definition,App("(",Keyword,Type,")"),")"),")"))
+
+# Comments, strings and numbers
+
+;; a line comment
+(; a block (; comment ;)
+(data (i32.const 0x10) "a\"b\n")
+(f64.const -1.5e3)
+
+==>
+
+Module(LineComment,BlockComment,
+  App("(",Keyword,App("(",Keyword,Number,")"),String,")"),
+  App("(",Keyword,Number,")"))

@@ -1,6 +1,9 @@
 import {delimitedIndent, indentNodeProp, foldNodeProp, foldInside, LRLanguage, LanguageSupport} from "@codemirror/language"
 import {styleTags, tags as t} from "@lezer/highlight"
 import {parser} from "./wast.grammar"
+import {keywordCompletionSource, localCompletionSource} from "./complete"
+
+export {keywordCompletionSource, localCompletionSource, snippets, instructions, keywords, types} from "./complete"
 
 export const wastLanguage = LRLanguage.define({
   name: "wast",
@@ -19,6 +22,8 @@ export const wastLanguage = LRLanguage.define({
         Number: t.number,
         String: t.string,
         Identifier: t.variableName,
+        Definition: t.definition(t.variableName),
+        Callee: t.function(t.variableName),
         LineComment: t.lineComment,
         BlockComment: t.blockComment,
         "( )": t.paren
@@ -31,6 +36,12 @@ export const wastLanguage = LRLanguage.define({
   }
 })
 
+/// WebAssembly text format support. Includes completion for
+/// keywords, instructions, types, snippets and the `$` names declared
+/// in the file.
 export function wast() {
-  return new LanguageSupport(wastLanguage);
+  return new LanguageSupport(wastLanguage, [
+    wastLanguage.data.of({autocomplete: keywordCompletionSource}),
+    wastLanguage.data.of({autocomplete: localCompletionSource})
+  ])
 }
