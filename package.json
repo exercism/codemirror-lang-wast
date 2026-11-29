@@ -41,7 +41,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/exercism/lang-wast.git"
+    "url": "git+https://github.com/exercism/codemirror-lang-wast.git"
   },
   "files": [
     "dist",
@@ -49,9 +49,9 @@
     "README.md",
     "CHANGELOG.md"
   ],
-  "homepage": "https://github.com/exercism/lang-wast#readme",
+  "homepage": "https://github.com/exercism/codemirror-lang-wast#readme",
   "bugs": {
-    "url": "https://github.com/exercism/lang-wast/issues"
+    "url": "https://github.com/exercism/codemirror-lang-wast/issues"
   },
   "publishConfig": {
     "access": "public"
