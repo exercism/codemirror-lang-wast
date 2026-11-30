@@ -1,3 +1,9 @@
+## 1.0.2
+
+Keywords are completed after another word and a space, and at the start of an indented line outside parentheses.
+
+The control instructions, such as `drop` and `br_if`, are completed.
+
 ## 1.0.1
 
 The README is restructured. This release is the first published from GitHub Actions, with npm provenance.

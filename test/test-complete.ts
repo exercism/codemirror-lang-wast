@@ -141,6 +141,34 @@ describe("keyword completion", () => {
     ist(target.state.doc.toString().slice(cur - 4, cur + 2), "(loop ")
   })
 
+  // Where the options that have this label start, in code that ends in a word.
+  function completed(code: string, label: string) {
+    let cur = code.indexOf("|")
+    return all(code).filter(r => r.options.some(o => o.label == label))
+      .map(r => code.slice(r.from, cur)).join(" ")
+  }
+
+  it("completes a word at the start of an indented line", () => {
+    ist(completed("(func $f (result i32)\n    unre|", "unreachable"), "unre")
+    ist(completed("(func $f (result i32)\n    local.g|", "local.get"), "local.g")
+    ist(completed("(module\n  (func $f\n    i32.ad|))", "i32.add"), "i32.ad")
+  })
+
+  it("completes a word after another word and a space", () => {
+    ist(completed("(func $f\n  else dr|)", "drop"), "dr")
+    ist(completed("(local i|", "i32"), "i")
+  })
+
+  it("offers control instructions", () => {
+    let l = labels("(func $f\n  (b|))")
+    for (let name of ["unreachable", "nop", "block", "loop", "end", "br_if", "call_indirect", "drop"])
+      ist(l.indexOf(name), -1, ">")
+  })
+
+  it("offers no label that is a space or a comma", () => {
+    ist(!labels("(func $f\n  (b|))").some(l => /[\s,]/.test(l)))
+  })
+
   it("offers nothing in comments, strings or names", () => {
     ist(labels(";; i32.a|").length, 0)
     ist(labels("(export \"i32.a|\")").length, 0)

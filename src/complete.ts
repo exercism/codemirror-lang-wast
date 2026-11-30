@@ -24,8 +24,8 @@ function prefixed(type: string, ops: string) {
 /// The names of the WebAssembly instructions, such as `i32.add` and
 /// `local.get`.
 export const instructions: readonly string[] = [
-  ..."unreachable nop block loop if then else end br br_if br_table return call call_indirect " +
-    "return_call return_call_indirect drop select".split(" "),
+  ...("unreachable nop block loop if then else end br br_if br_table return call call_indirect " +
+    "return_call return_call_indirect drop select").split(" "),
   ..."local.get local.set local.tee global.get global.set".split(" "),
   ..."memory.size memory.grow memory.fill memory.copy memory.init data.drop".split(" "),
   ..."table.get table.set table.size table.grow table.fill table.copy table.init elem.drop".split(" "),
